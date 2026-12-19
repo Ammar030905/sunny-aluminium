@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sunny Aluminium — Slim Frames. Wide Views.</title>
+<link rel="icon" type="image/png" href="company logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <img src="company logo.png" alt="Sunny Aluminium"/>
+  <div id="loader-bar"></div>
+</div>
+
+<!-- ENQUIRY PANEL -->
+<div class="enquiry-panel" id="enquiryPanel">
+  <div class="ep-header">
+    <h2>&#128203; Enquiry List</h2>
+    <button class="ep-close" onclick="toggleEnquiry()" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="ep-list" id="epList"><p class="ep-empty">No items yet. Add a series below.</p></div>
+  <div class="ep-footer">
+    <button class="btn-send-enquiry" onclick="sendEnquiry()">&#128172; Send on WhatsApp</button>
+    <p class="ep-note">No payment. Enquiry only.</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <img src="company logo.png" alt="Sunny Aluminium" class="logo"/>
+  <nav>
+    <a href="#systems">Systems</a>
+    <a href="#projects">Projects</a>
+    <a href="#showroom-film">Showroom</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="enquiry-btn" onclick="toggleEnquiry()" aria-label="Enquiry list">
+      &#128203; <span class="enquiry-count" id="navCount">0</span>
+    </button>
+    <a href="#contact" class="btn-quote">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">Premium Aluminium Systems · Morbi, Gujarat</p>
+    <h1 class="hero-h1">Slim Frames.<br/>Wide Views.</h1>
+    <p class="hero-sub">Aluminium doors, windows and railings, crafted in Morbi.</p>
+    <div class="hero-btns">
+      <a href="#systems" class="btn-accent">Explore Systems &#8594;</a>
+      <a href="https://wa.me/919978059639" target="_blank" rel="noopener" class="btn-white">&#128172; WhatsApp Us &#8594;</a>
+    </div>
+  </div>
+  <p class="hero-img-label">Illustrative &middot; to be replaced with real projects</p>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- SYSTEMS / ARCHES -->
+<section id="systems">
+  <div class="section-inner">
+    <div class="systems-header">
+      <div>
+        <p class="section-label">The Sunny Archive</p>
+        <h2 class="section-h2">Six Systems. <span class="gradient-text">Built to Last.</span></h2>
+      </div>
+      <p class="systems-tagline">Made to measure, fitted with care.</p>
+    </div>
+    <div class="arches-grid" id="archesGrid"></div>
+  </div>
+</section>
+
+<!-- SPACES CAROUSEL -->
+<section id="spaces">
+  <div class="section-inner">
+    <p class="section-label">See It In Your Space</p>
+    <h2 class="section-h2" style="color:var(--dark)">See it in your space.</h2>
+    <div class="spaces-layout">
+      <div>
+        <div class="carousel-wrap">
+          <div class="carousel-track" id="spaceTrack"></div>
+        </div>
+        <div class="carousel-counter">
+          <span id="spaceCounter">1 of 8 &middot; Living Room</span>
+          <div class="carousel-arrows">
+            <button class="c-arrow" onclick="spaceNav(-1)" aria-label="Previous">&#8592;</button>
+            <button class="c-arrow" onclick="spaceNav(1)" aria-label="Next">&#8594;</button>
+          </div>
+        </div>
+        <p class="drag-hint">&#8596; Scroll or drag</p>
+      </div>
+      <div class="space-panel">
+        <h3>In this space</h3>
+        <div class="component-list" id="componentList"></div>
+        <div class="space-footer">
+          <p class="complete-pkg">Complete package &mdash; all components above</p>
+          <button class="btn-add-space" onclick="addSpaceToEnquiry()">+ Add full space to enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PICK A SERIES -->
+<section id="pick-series">
+  <div class="section-inner">
+    <p class="section-label">Pick a Series</p>
+    <h2 class="section-h2">Find your finish.</h2>
+    <p class="series-hint">Tilt a card, press it, feel the finish.</p>
+    <div class="fan-container" id="fanContainer"></div>
+  </div>
+</section>
+
+<!-- PROFILE RAIL -->
+<section id="profile-rail">
+  <div class="section-inner">
+    <p class="section-label">The Profile Rail</p>
+    <h2 class="section-h2" style="color:var(--dark)">Every system, on the rail.</h2>
+    <p class="rail-caption">Explore the range &middot; 7 systems &nbsp;&nbsp;|&nbsp;&nbsp; <em>Illustrative imagery &middot; to be replaced with real projects</em></p>
+    <div class="filter-chips" id="filterChips"></div>
+    <div class="rail-rod-wrap">
+      <div class="rail-rod"></div>
+      <div class="rail-samples" id="railSamples"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERIES DETAIL MODAL -->
+<div class="series-modal" id="seriesModal" role="dialog" aria-modal="true">
+  <div class="series-modal-backdrop" onclick="closeModal()"></div>
+  <div class="series-modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&#10005;</button>
+    <button class="modal-nav modal-prev" onclick="modalNav(-1)" aria-label="Previous">&#8592;</button>
+    <button class="modal-nav modal-next" onclick="modalNav(1)" aria-label="Next">&#8594;</button>
+    <img class="modal-img" id="modalImg" src="" alt=""/>
+    <p class="modal-series-name" id="modalLabel"></p>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-qor">Quote on request</p>
+    <div class="view-toggle">
+      <button class="active" onclick="setView(this,'inside')">Inside</button>
+      <button onclick="setView(this,'outside')">Outside</button>
+    </div>
+    <div class="finish-chips" id="modalFinishes"></div>
+    <div class="modal-actions">
+      <button class="btn-glass-type">Select glass type</button>
+      <button class="modal-heart" id="modalHeart" onclick="toggleModalHeart()">&#9825;</button>
+      <a id="modalWA" href="#" target="_blank" rel="noopener" class="btn-accent" style="font-size:0.85rem;padding:0.5rem 1.1rem;">&#128172; Get a Quote</a>
+    </div>
+    <p style="font-size:0.62rem;color:rgba(255,255,255,0.3);margin-top:1.5rem">Illustrative &middot; to be replaced with real projects</p>
+  </div>
+</div>
+
+<!-- SHOWROOM FILM -->
+<section id="showroom-film">
+  <div class="section-inner">
+    <div class="film-header">
+      <p class="section-label" style="color:var(--accent)">The Showroom Film</p>
+      <h2 class="section-h2" style="color:var(--dark)"><span class="gradient-text">Feel the finish</span></h2>
+    </div>
+    <div class="film-layout">
+      <div class="film-col" id="filmColLeft"></div>
+      <div>
+        <div class="film-frame film-corners">
+          <div class="film-placeholder" id="filmPlaceholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+            <span>Brand film &mdash; placeholder until video supplied</span>
+          </div>
+          <button class="sound-pill" id="soundPill" onclick="toggleSound()">&#128263; Sound off</button>
+        </div>
+      </div>
+      <div class="film-col" id="filmColRight"></div>
+    </div>
+    <div class="film-cta">
+      <a href="#contact" class="btn-accent" style="display:inline-flex">Get a Free Quote &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS IN MOTION -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="projects-header">
+      <div>
+        <p class="section-label">Projects, in motion.</p>
+        <h2 class="section-h2">Real sites. Real installs.</h2>
+      </div>
+      <div class="reel-controls">
+        <button class="reel-ctrl" onclick="reelNav(-1)" aria-label="Previous">&#8592;</button>
+        <button class="reel-ctrl" id="reelPauseBtn" onclick="toggleReelAuto()" aria-label="Pause">&#9646;&#9646;</button>
+        <button class="reel-ctrl" onclick="reelNav(1)" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+    <div class="reels-arc" id="reelsArc"></div>
+  </div>
+</section>
+
+<!-- REEL MODAL -->
+<div class="reel-modal" id="reelModal">
+  <button class="reel-modal-close" onclick="closeReelModal()">&#10005;</button>
+  <div class="reel-placeholder" id="reelModalContent">Reel placeholder &mdash; to be replaced with real project video</div>
+</div>
+
+<!-- SIGNATURE COLLECTION -->
+<section id="signature">
+  <div class="section-inner">
+    <p class="section-label">The Signature Collection</p>
+    <h2 class="section-h2" style="color:var(--dark)">Crafted for every view.</h2>
+    <p class="sig-sub">For homes, offices and every view worth framing</p>
+    <div class="sig-carousel" id="sigCarousel"></div>
+    <div class="sig-controls">
+      <button class="sig-arrow" onclick="sigNav(-1)" aria-label="Previous">&#8592;</button>
+      <button class="btn-add-enquiry" onclick="addSigToEnquiry()">+ Add to enquiry</button>
+      <button class="sig-arrow" onclick="sigNav(1)" aria-label="Next">&#8594;</button>
+    </div>
+    <div class="sig-info" id="sigInfo" style="margin-top:1.5rem"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Visit or message us</p>
+    <h2 class="section-h2">Let&rsquo;s talk aluminium.</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">&#128172;</div>
+          <div class="contact-text">
+            <h4>WhatsApp</h4>
+            <p><a href="https://wa.me/919978059639" target="_blank" rel="noopener">+91 99780 59639</a></p>
+            <div class="contact-btns">
+              <a href="https://wa.me/919978059639" target="_blank" rel="noopener" class="btn-wa">&#128172; WhatsApp Us</a>
+              <a href="tel:+919978059639" class="btn-call">&#128222; Call Us</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128205;</div>
+          <div class="contact-text">
+            <h4>Address</h4>
+            <p>Behind Umiy Market, Shri Ram Steel Street,<br/>Panchasar Road, Morbi, Gujarat, India</p>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://maps.google.com/maps?q=Morbi+Gujarat+India&output=embed" loading="lazy" title="Sunny Aluminium location"></iframe>
+        </div>
+        <div class="map-btns">
+          <a href="https://maps.google.com/?q=Behind+Umiy+Market+Shri+Ram+Steel+Street+Panchasar+Road+Morbi+Gujarat" target="_blank" rel="noopener" class="btn-map">&#127758; Open in Google Maps</a>
+          <a href="https://maps.google.com/?q=Behind+Umiy+Market+Shri+Ram+Steel+Street+Panchasar+Road+Morbi+Gujarat&dirflg=d" target="_blank" rel="noopener" class="btn-map">&#8599; Get Directions</a>
+        </div>
+      </div>
+      <div class="quote-form">
+        <h3>Get a Free Quote</h3>
+        <form id="quoteForm" onsubmit="submitQuote(event)">
+          <div class="form-grid">
+            <div class="form-field"><label>Name *</label><input type="text" id="qName" placeholder="Your name" required/></div>
+            <div class="form-field"><label>Phone *</label><input type="tel" id="qPhone" placeholder="+91 XXXXX XXXXX" required/></div>
+            <div class="form-field"><label>City</label><input type="text" id="qCity" placeholder="Your city"/></div>
+            <div class="form-field"><label>Product Type</label>
+              <select id="qProduct">
+                <option value="">Select...</option>
+                <option>Ultra Slim Window</option>
+                <option>Sliding Folding Door</option>
+                <option>26mm Sliding</option>
+                <option>32mm Sliding</option>
+                <option>35mm Sliding</option>
+                <option>Office Partition</option>
+                <option>Railing System</option>
+                <option>Multiple / Not sure</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Approx. Size</label><input type="text" id="qSize" placeholder="e.g. 6ft x 4ft"/></div>
+            <div class="form-field full"><label>Message</label><textarea id="qMsg" placeholder="Tell us about your project..."></textarea></div>
+          </div>
+          <button type="submit" class="btn-send-wa">&#128172; Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <img src="company logo.png" alt="Sunny Aluminium" class="footer-logo"/>
+    <div class="footer-links">
+      <a href="#systems">Systems</a>
+      <a href="#spaces">Spaces</a>
+      <a href="#projects">Projects</a>
+      <a href="#showroom-film">Showroom</a>
+      <a href="#signature">Collection</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="footer-copy">&copy; 2025 Sunny Aluminium, Morbi.<br/>All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/919978059639" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">&#128172;</a>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
